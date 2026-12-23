@@ -1,0 +1,83 @@
+{
+  "brand": "Hackathon Scout Assistant",
+  "networks": [
+    {
+      "name": "hackathon_scout",
+      "front_man": "hackathon_scout",
+      "hocon": "./hackathon_scout.network.json",
+      "description": "Find genuine open online hackathons ranked for your skills, see what each asks for, and plan an entry that is submitted on time.",
+      "tags": [
+        "agentified-website",
+        "hackathons",
+        "developer-events",
+        "discovery"
+      ],
+      "sample_queries": [
+        "I build web apps in JavaScript and Node. Which hackathons should I enter this month?",
+        "What does the Twilio Voice AI Hackathon ask for, and who can enter?",
+        "Plan my entry for the Nebius AI Builder Hackathon at 8 hours a week, and add it to my shortlist.",
+        "Which hackathons with at least $10,000 in prizes close in the next 3 weeks?",
+        "Register me for the Cognizant hackathon and submit my project."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Any agent site may call this network; its bridge shares three public reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hackathon_scout",
+    "front_man": "hackathon_scout",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hackathon_scout",
+        "front_man": "hackathon_scout",
+        "aliases": [
+          "hackathon_scout",
+          "hackathons"
+        ],
+        "url": "hackathon_scout"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_scout_state",
+      "search_hackathons",
+      "get_hackathon",
+      "plan_entry",
+      "set_shortlisted"
+    ]
+  }
+}

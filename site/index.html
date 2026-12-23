@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hackathon Scout: find genuine online hackathons</title>
+  <meta name="description" content="Hackathon Scout lists open online hackathons that pass a genuineness check, ranks them for your skills and plans your entry. An open agentic website: its assistant runs in your browser and other agent sites can ask it too.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/scout.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the hackathon list</a>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand"><span class="mark" aria-hidden="true">◎</span> Hackathon Scout</p>
+      <h1>Open online hackathons worth your weekend</h1>
+      <p class="lede">Every open online hackathon on Devpost, minus the ones with no real host, no prize or a passed deadline. Rank them for your skills, read what to check before entering, and get a dated plan to submit on time.</p>
+      <p id="data-status" class="status" role="status">Loading the hackathon list…</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <div class="primary">
+      <form id="filters" class="filters" aria-label="Filter hackathons">
+        <label class="wide">Your skills <span class="hint">comma separated, such as javascript, web, ai</span>
+          <input name="skills" type="text" autocomplete="off" placeholder="javascript, web, ai">
+        </label>
+        <label>Theme
+          <select name="theme"><option value="">Any theme</option></select>
+        </label>
+        <label>Minimum prize (USD)
+          <input name="minPrize" type="number" min="0" step="500" placeholder="0">
+        </label>
+        <label>Closes within (days)
+          <input name="maxDays" type="number" min="1" placeholder="any">
+        </label>
+        <label>Sort by
+          <select name="sort">
+            <option value="best_match">Best match</option>
+            <option value="deadline">Closing soonest</option>
+            <option value="prize">Biggest prize</option>
+            <option value="fewest_entrants">Fewest entrants</option>
+          </select>
+        </label>
+        <label class="check"><input name="includeCheck" type="checkbox"> Include ones to check (small or non-cash prizes, few entrants)</label>
+        <label class="check"><input name="includeStudentOnly" type="checkbox"> Include student or age-limited ones</label>
+        <button type="submit">Find hackathons</button>
+      </form>
+
+      <p id="result-count" class="count" role="status"></p>
+      <ol id="results" class="results"></ol>
+    </div>
+
+    <aside class="secondary">
+      <section id="details" class="panel" hidden aria-label="Hackathon details"></section>
+      <section id="plan" class="panel" hidden aria-label="Entry plan"></section>
+      <section class="panel">
+        <h2>Your shortlist</h2>
+        <p class="hint">Kept in this browser only.</p>
+        <ul id="shortlist" class="shortlist"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div class="wrap">
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Hackathon Scout</h2>
+      <p>Tell the assistant what you build and how much time you have. It searches the list, explains what each hackathon asks for, keeps your shortlist and plans your entry.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The assistant never registers or submits for you.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="wrap site-footer">
+    <p><strong>How "genuine" is decided.</strong> A hackathon is left out when it has no named host, no prize or stated outcome, an invite-only entry or a passed deadline. One marked "check" is real but has something to read first, such as non-cash prizes, few entrants or limits on who can enter. Deadlines are estimates unless marked as checked: the public listing gives only the end date.</p>
+    <p><strong>For other agents.</strong> This is an <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic website</a>. Its agent network is published at <a href="hackathon_scout.network.json">hackathon_scout.network.json</a> (index: <a href="agent-manifest.json">agent-manifest.json</a>), and any agent site can ask it to search hackathons, read one's details or plan an entry.</p>
+    <p>Data: <a href="https://devpost.com/hackathons">Devpost public listing</a>, refreshed daily. Not affiliated with Devpost or any hackathon host. Hackathon Scout only finds and plans: register, accept terms, answer eligibility questions and submit on the hackathon's own page.</p>
+  </footer>
+</body>
+</html>

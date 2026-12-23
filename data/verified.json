@@ -1,0 +1,69 @@
+{
+  "comment": "Facts checked by hand on each hackathon's own overview and rules pages, keyed by hackathon URL. They override the estimates from the public listing. Deadlines are ISO times in UTC. Recheck before relying on them.",
+  "hackathons": {
+    "https://nebiusaibuilderhackathon.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2027-03-11T20:00:00Z",
+      "eligibility": "Age of majority, in one of the eligible countries listed in the official rules (India is listed). Not open in Brazil, Quebec, Russia, Crimea, Cuba and other sanctioned places.",
+      "requirements": [
+        "Core AI workload on Nebius Token Factory (called directly, not through a router) and/or Nebius AI Cloud.",
+        "Public GitHub, GitLab or Bitbucket repository with an OSI open-source licence in a root LICENSE file.",
+        "Public YouTube demo of 3 minutes or less that explains how Nebius is used.",
+        "A hosted URL to try it, or clear install and run steps for a local tool.",
+        "Free Builder Program credits; approval can take up to 2 business days."
+      ]
+    },
+    "https://twilio.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2027-01-26T01:00:00Z",
+      "eligibility": "Age of majority in your country of residence; all countries except the standard sanctioned exceptions.",
+      "requirements": [
+        "A real-time voice agent built with Twilio Conversation Relay or Agent Connect (recommended), Media Streams or Elastic SIP Trunking.",
+        "Free trials do not include Conversation Relay: request the $25 hackathon promo code (form closes 22 Jan 2027).",
+        "Public repository with an open-source licence shown at the top.",
+        "Public YouTube demo under 3 minutes, with a live call in the first 10 to 15 seconds.",
+        "A phone number judges can call, or a hosted trigger for an outbound call."
+      ]
+    },
+    "https://cognizant-agenticweb.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2027-01-11T16:00:00Z",
+      "eligibility": "Age of majority in your country of residence; all countries except the standard sanctioned exceptions. Sponsor and partner employees can win only the Employee Prize.",
+      "requirements": [
+        "A public open agentic website that follows the open agentic web specification: a public agent-network JSON, a browser runtime and a chat interface.",
+        "A demo video under 2 minutes, in a browser, with the entrant explaining it (not an AI-generated voice), public on YouTube.",
+        "Screenshots of the website."
+      ]
+    },
+    "https://cloud9.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2027-01-12T19:00:00Z",
+      "eligibility": "Age of majority in your country of residence; all countries except the standard sanctioned exceptions.",
+      "requirements": [
+        "Build with at least one JetBrains tool (an IDE such as WebStorm or IntelliJ IDEA, JetBrains Air, or the Junie agent).",
+        "One category: VALORANT scouting, League of Legends macro scouting and drafting, or an event mini game.",
+        "Public code repository."
+      ]
+    },
+    "https://forgehacks-december-2026.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2026-12-27T17:00:00Z",
+      "eligibility": "Students only, aged 13 or over. Companies are excluded.",
+      "cashNote": "The headline total counts sponsor credits and memberships. The cash part of 1st place is $93.",
+      "flags": ["Students only.", "Most of the prize total is credits and memberships, not cash."]
+    },
+    "https://checkpoint-x-lineage.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2026-12-27T12:00:00Z",
+      "eligibility": "Students aged 13 to 18 only. The project must have been started on or before 14 Dec 2026.",
+      "flags": ["Ages 13 to 18 only."]
+    },
+    "https://zyrelyx-global-ai-hackathon.devpost.com/": {
+      "checkedOn": "2026-12-23",
+      "deadline": "2026-12-31T15:15:00Z",
+      "eligibility": "Students only. Companies are excluded.",
+      "cashNote": "Prizes are paid as platform credits; the listed cash value is what the credits cost.",
+      "flags": ["Students only.", "Prizes are platform credits, not cash."]
+    }
+  }
+}

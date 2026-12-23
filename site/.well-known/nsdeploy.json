@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hackathon_scout",
+      "front_man": "hackathon_scout",
+      "aliases": [
+        "hackathon_scout",
+        "hackathons"
+      ],
+      "url": "hackathon_scout"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

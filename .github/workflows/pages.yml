@@ -1,0 +1,54 @@
+# Refreshes the hackathon data, checks the site, and publishes site/ to GitHub Pages.
+# Runs daily, on every push to main, and by hand.
+name: Publish Hackathon Scout
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 1 * * *" # 07:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # If Devpost can't be reached from GitHub's runners, keep the committed data.
+      - name: Refresh hackathon data
+        run: node scripts/update-data.mjs || echo "::warning::Data refresh failed; publishing the committed data."
+      - name: Check the network
+        run: node tools/agentify-website/scripts/build_network.mjs site/hackathon_scout.hocon --manifest site/agent-manifest.json --check
+      - name: Test
+        run: node --test "site/tests/*.test.mjs"
+      - name: Collect the public files
+        run: |
+          mkdir _site
+          cp -R site/. _site/
+          rm -rf _site/tests
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
