@@ -69,7 +69,7 @@ It never registers, accepts terms, answers eligibility questions or submits for 
 [YouTube link: under 2 minutes, **Public**, your own voice. Script: docs/video-script.md]
 
 ## Screenshots
-[3–4 screenshots: the results ranked for skills; a details panel with checked eligibility; the assistant answering; the entry plan.]
+Upload from docs/screenshots/: 1-home, 2-ranked-results, 3-details-checked, 4-entry-plan, 5-assistant. Add one of the assistant answering after your own test.
 
 ## Otari (only if you used it)
 [If you tried the assistant with an Otari key: the email on your Otari account, and one sentence on a problem you met with Otari and how it could improve.]
