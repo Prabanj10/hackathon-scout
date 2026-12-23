@@ -14,7 +14,7 @@ Hackathon Scout
 An open agentic website that finds genuine online hackathons, ranks them for your skills, and plans an entry you submit on time.
 
 ## Site URL (required)
-[https://prabanj10.github.io/hackathon-scout/ (confirm after the first Pages deploy)]
+https://prabanj10.github.io/hackathon-scout/ (repository: https://github.com/Prabanj10/hackathon-scout)
 
 ## Story
 

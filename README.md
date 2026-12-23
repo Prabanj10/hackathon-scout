@@ -33,7 +33,7 @@ It never registers anyone, accepts terms, answers eligibility questions or submi
 
 The page's own buttons call the same `App.page` methods, so the assistant and the page share one set of rules. Shared with other sites through `site/bridge/bridge-actions.js`: `search_hackathons`, `get_hackathon` and `plan_entry` (callers: `*`). The shortlist is not shared.
 
-**Network URL:** `https://<your-pages-host>/hackathon_scout` (the folder that holds `agent-manifest.json`, then the network name). A site that calls it gets no site tools of its own here: its visitors are pointed to this site's page for the shortlist.
+**Network URL:** `https://prabanj10.github.io/hackathon-scout/hackathon_scout` (the folder that holds `agent-manifest.json`, then the network name). A site that calls it gets no site tools of its own here: its visitors are pointed to this site's page for the shortlist.
 
 ## Data
 
@@ -60,7 +60,7 @@ Conformance check (Cognizant's judging tool, from a clone of the agentic-web rep
 node <agentic-web>/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site --scripted-only
 ```
 
-Result on 23 Dec 2026: **PASS**. The only warning was S2 (HTTPS), which applies only to the local server.
+Result on 23 Dec 2026: **PASS** on the live site (https://prabanj10.github.io/hackathon-scout/), every check passing.
 
 ## Hosting
 
